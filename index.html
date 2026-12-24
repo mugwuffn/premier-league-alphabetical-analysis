@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premier League Alphabetical Pre-Season Positional Variance 1992–2027</title>
+  <meta name="description" content="A historical analysis of Premier League Rule C.7 pre-season alphabetical standings across 35 seasons (1992–2027) and all 51 clubs." />
+  <meta property="og:title" content="Premier League Alphabetical Pre-Season Positional Variance 1992–2027" />
+  <meta property="og:description" content="35 seasons, 51 clubs analysed: the Arsenal Bias, the AFC Bournemouth Shift, the Accordion Effect, and Wolverhampton Wanderers' zero-variance floor." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: '#003F5C',
+            steel: '#2F4B7C',
+            purpleBrand: '#665191',
+            pinkBrand: '#D45087',
+            redBrand: '#F95D6A',
+            orangeBrand: '#FFA600',
+            surface: '#f8fafc',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .vertical-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-surface text-slate-900 antialiased">
+
+  <!-- Header -->
+  <header class="bg-navy text-white py-10 px-6 shadow-md">
+    <div class="max-w-5xl mx-auto text-center">
+      <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
+        Premier League Alphabetical Pre-Season<br class="hidden sm:inline" />
+        Positional Variance 1992–2027
+      </h1>
+      <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+        A historical analysis of Rule C.7 alphabetical standings across 35 seasons and all 51 Premier League clubs before a single ball is kicked.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- Section 1: Four Minimalist KPI Cards -->
+    <section aria-label="Key Metrics">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 border-b-4 border-b-orangeBrand p-6 text-center">
+          <div class="text-5xl font-black text-slate-900">51</div>
+          <div class="mt-2 text-sm font-medium text-slate-600">Total Clubs Analysed</div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 border-b-4 border-b-redBrand p-6 text-center">
+          <div class="text-5xl font-black text-slate-900">8</div>
+          <div class="mt-2 text-sm font-medium text-slate-600">Max Positional Range</div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 border-b-4 border-b-purpleBrand p-6 text-center">
+          <div class="text-5xl font-black text-slate-900">9</div>
+          <div class="mt-2 text-sm font-medium text-slate-600">Zero Variance Clubs</div>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 border-b-4 border-b-steel p-6 text-center">
+          <div class="text-5xl font-black text-slate-900">35</div>
+          <div class="mt-2 text-sm font-medium text-slate-600">Historical Seasons</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology & Caveats -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8" aria-labelledby="methodology-heading">
+      <h2 id="methodology-heading" class="text-2xl sm:text-3xl font-black text-navy tracking-tight text-center">How This Was Measured</h2>
+      <p class="mt-3 text-sm sm:text-base text-slate-600 max-w-3xl mx-auto text-center leading-relaxed">
+        Before a ball is kicked, every club has played zero matches, with zero points and zero goals. Under Premier League Handbook Rule C.7, clubs level on points, goal difference and goals scored are deemed to occupy the same position, so the pre-season table is organised for display in alphabetical order. This analysis records that display position for every club, every season.
+      </p>
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+        <div class="bg-surface rounded-xl border border-slate-200 p-4">
+          <h3 class="font-black text-navy">Official names only</h3>
+          <p class="mt-1.5 text-slate-600 leading-relaxed">Clubs are sorted by their official names, not broadcast shorthand: Tottenham Hotspur not Spurs, Wolverhampton Wanderers not Wolves, West Bromwich Albion not West Brom, Brighton &amp; Hove Albion in full.</p>
+        </div>
+        <div class="bg-surface rounded-xl border border-slate-200 p-4">
+          <h3 class="font-black text-navy">35 seasons, 51 clubs</h3>
+          <p class="mt-1.5 text-slate-600 leading-relaxed">Every Premier League season from 1992/93 to 2026/27, covering all 51 clubs to have played in the competition: 706 club-season positions in total.</p>
+        </div>
+        <div class="bg-surface rounded-xl border border-slate-200 p-4">
+          <h3 class="font-black text-navy">22 clubs, then 20</h3>
+          <p class="mt-1.5 text-slate-600 leading-relaxed">The league began with 22 clubs and reduced to 20 after 1994/95. Early seasons therefore have 21st and 22nd alphabetical positions that no longer exist, which flatters some clubs' lowest positions.</p>
+        </div>
+        <div class="bg-surface rounded-xl border border-slate-200 p-4">
+          <h3 class="font-black text-navy">Range, not form</h3>
+          <p class="mt-1.5 text-slate-600 leading-relaxed">A club's range is its lowest alphabetical position minus its highest. It measures how much promotion and relegation churn moves a name up and down the blank table, nothing about footballing quality.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: The 'Arsenal Bias' & The AFC Bournemouth Shift -->
+    <section class="bg-steel rounded-2xl p-6 sm:p-8 shadow-md">
+      <h2 class="text-2xl sm:text-3xl font-black text-white text-center tracking-tight mb-6">
+        The 'Arsenal Bias' &amp; The AFC Bournemouth Shift
+      </h2>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-lg">
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 sm:gap-6 items-stretch">
+
+          <!-- Left Card: Arsenal (1992-2015) -->
+          <div class="bg-navy text-white rounded-xl border-t-4 border-t-orangeBrand p-6 sm:p-8 flex flex-col justify-between text-center">
+            <div>
+              <span class="inline-block bg-white text-navy text-xs sm:text-sm font-black px-3 py-1 rounded-md tracking-wide">
+                1992–2015
+              </span>
+              <h3 class="mt-4 text-3xl sm:text-4xl font-black tracking-tight">ARSENAL</h3>
+            </div>
+            <div class="my-6">
+              <div class="text-6xl sm:text-7xl font-black leading-none">1st</div>
+              <div class="mt-3 inline-block bg-slate-900/40 text-slate-200 text-xs font-bold tracking-widest uppercase px-3 py-1 rounded">
+                Zero Variance (23 Seasons)
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Excised "Woolwich" in 1914 to anchor 1st place in pre-season tables for over two decades of the Premier League era.
+            </p>
+          </div>
+
+          <!-- Centre Vertical Progression Divider -->
+          <div class="hidden md:flex flex-col items-center justify-center px-2 select-none">
+            <div class="w-0.5 flex-1 bg-navy relative">
+              <span class="absolute -top-2 -left-1.5 text-navy text-xs font-black">&#9650;</span>
+            </div>
+            <div class="my-3 flex items-center gap-1.5 text-[10px] font-black tracking-widest uppercase text-navy">
+              <span class="vertical-label">Progression</span>
+              <span class="vertical-label bg-navy text-white px-1 py-2 rounded">Pre-Season Standings</span>
+              <span class="vertical-label">Alphabetical Order</span>
+            </div>
+            <div class="w-0.5 flex-1 bg-navy relative">
+              <span class="absolute -bottom-2 -left-1.5 text-navy text-xs font-black">&#9660;</span>
+            </div>
+          </div>
+
+          <!-- Right Card: AFC Bournemouth (2015+) -->
+          <div class="bg-surface text-slate-900 rounded-xl border border-slate-200 border-t-4 border-t-redBrand p-6 sm:p-8 flex flex-col justify-between text-center">
+            <div>
+              <span class="inline-block bg-navy text-white text-xs sm:text-sm font-black px-3 py-1 rounded-md tracking-wide">
+                2015+
+              </span>
+              <h3 class="mt-4 text-2xl sm:text-3xl font-black tracking-tight text-slate-900">AFC BOURNEMOUTH</h3>
+            </div>
+            <div class="my-5">
+              <div class="inline-block bg-navy text-white text-6xl sm:text-7xl font-black leading-none px-6 py-3 rounded-xl">
+                1st
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="bg-orangeBrand text-slate-950 font-black text-base sm:text-lg py-2.5 px-4 rounded-lg shadow-sm">
+                2015: "AFC" Prefix "Cheat Code"
+              </div>
+              <p class="text-sm font-bold text-slate-700">Arsenal Forced to 2nd</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Names Matter -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8" aria-labelledby="names-heading">
+      <div class="text-center">
+        <h2 id="names-heading" class="text-2xl sm:text-3xl font-black text-navy tracking-tight">Why Names Matter</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          Alphabetical position is not just trivia: clubs near the top of any list get seen first, every August, before a result exists. Twice in English football history, a name change has decided who sits at the very top of that list, and once at the bottom.
+        </p>
+      </div>
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
+        <article class="rounded-xl border border-slate-200 border-t-4 border-t-orangeBrand p-5 bg-surface">
+          <div class="text-xs font-black uppercase tracking-widest text-slate-500">1914</div>
+          <h3 class="mt-1 text-lg font-black text-slate-900">Arsenal drop &ldquo;Woolwich&rdquo;</h3>
+          <p class="mt-2 text-slate-600 leading-relaxed">After moving to Highbury, Woolwich Arsenal became The Arsenal in April 1914, and simply Arsenal in 1919. Whatever the motive, the effect was permanent: a club that would have sorted near the bottom under &ldquo;W&rdquo; instead anchored 1st in every pre-season Premier League table from 1992/93 to 2014/15.</p>
+        </article>
+        <article class="rounded-xl border border-slate-200 border-t-4 border-t-redBrand p-5 bg-surface">
+          <div class="text-xs font-black uppercase tracking-widest text-slate-500">1971, then 2015</div>
+          <h3 class="mt-1 text-lg font-black text-slate-900">AFC Bournemouth take the prefix</h3>
+          <p class="mt-2 text-slate-600 leading-relaxed">Bournemouth &amp; Boscombe Athletic adopted the name AFC Bournemouth for 1971/72, deliberately so the club would appear first in alphabetical lists of English clubs. It took 44 years to matter at the top level, but on their Premier League debut in 2015/16 they displaced Arsenal from 1st, and have held it in every season they have contested since.</p>
+        </article>
+        <article class="rounded-xl border border-slate-200 border-t-4 border-t-purpleBrand p-5 bg-surface">
+          <div class="text-xs font-black uppercase tracking-widest text-slate-500">2000&ndash;2004</div>
+          <h3 class="mt-1 text-lg font-black text-slate-900">Wimbledon leave, Wolves inherit the floor</h3>
+          <p class="mt-2 text-slate-600 leading-relaxed">Wimbledon, relegated in 2000 and relocated and rebranded as Milton Keynes Dons in 2004, had been the late-alphabet anchor, finishing 20th to 22nd alphabetically. With no X, Y or Z club ever reaching the Premier League, Wolverhampton Wanderers became the floor: 20th in all 12 of their Premier League seasons, a range of exactly zero.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: The 'Accordion Effect' & L-M-N Synchronisation -->
+    <section class="space-y-6">
+      <div class="text-center">
+        <h2 class="text-2xl sm:text-3xl font-black text-navy tracking-tight">
+          The 'Accordion Effect' &amp; L-M-N Synchronisation
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+          Annual promotion and relegation churn compresses and expands the middle of the alphabet. Four ever-present clubs share the league's maximum positional range of 8 places.
+        </p>
+      </div>
+
+      <!-- Side-by-Side Case Studies -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Left Card: 2012/13 (Highest Position) -->
+        <div class="bg-white rounded-xl shadow-sm border border-purpleBrand/40 overflow-hidden">
+          <div class="bg-purpleBrand text-white px-6 py-4">
+            <h3 class="text-lg font-bold">Case Study: 2012/13 (Highest Position)</h3>
+          </div>
+          <div class="divide-y divide-slate-200">
+            <div class="grid grid-cols-[90px_1fr] bg-slate-50 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span>Position</span>
+              <span>Club</span>
+            </div>
+            <div class="grid grid-cols-[90px_1fr] px-6 py-3.5 items-center">
+              <span class="font-black text-purpleBrand">6th</span>
+              <span class="font-medium text-slate-900">Liverpool</span>
+            </div>
+            <div class="grid grid-cols-[90px_1fr] px-6 py-3.5 items-center">
+              <span class="font-black text-purpleBrand">7th</span>
+              <span class="font-medium text-slate-900">Manchester City</span>
+            </div>
+            <div class="grid grid-cols-[90px_1fr] px-6 py-3.5 items-center">
+              <span class="font-black text-purpleBrand">8th</span>
+              <span class="font-medium text-slate-900">Manchester United</span>
+            </div>
+            <div class="grid grid-cols-[90px_1fr] px-6 py-3.5 items-center">
+              <span class="font-black text-purpleBrand">9th</span>
+              <span class="font-medium text-slate-900">Newcastle United</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: 2026/27 (Lowest Position) -->
+        <div class="bg-white rounded-xl shadow-sm border border-pinkBrand/40 overflow-hidden">
+          <div class="bg-pinkBrand text-white px-6 py-4">
+            <h3 class="text-lg font-bold">Case Study: 2026/27 (Lowest Position)</h3>
+          </div>
+          <div class="divide-y divide-slate-200">
+            <div class="grid grid-cols-[90px_1fr] bg-slate-50 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span>Position</span>
+              <span>Club</span>
+            </div>
+            <div class="grid grid-cols-[90px_1fr] px-6 py-3.5 items-center">
+              <span class="font-black text-pinkBrand">14th</span>
+              <span class="font-medium text-slate-900">Liverpool</span>
+            </div>
+            <div class="grid grid-cols-[90px_1fr] px-6 py-3.5 items-center">
+              <span class="font-black text-pinkBrand">15th</span>
+              <span class="font-medium text-slate-900">Manchester City</span>
+            </div>
+            <div class="grid grid-cols-[90px_1fr] px-6 py-3.5 items-center">
+              <span class="font-black text-pinkBrand">16th</span>
+              <span class="font-medium text-slate-900">Manchester United</span>
+            </div>
+            <div class="grid grid-cols-[90px_1fr] px-6 py-3.5 items-center">
+              <span class="font-black text-pinkBrand">17th</span>
+              <span class="font-medium text-slate-900">Newcastle United</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Minimal 4-Bar Horizontal Chart -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+          <h3 class="text-base font-bold text-slate-900">Pre-Season Alphabetical Standings Range (Volatility Index)</h3>
+          <span class="text-xs font-medium text-slate-500">All four clubs share a synchronised range of 8</span>
+        </div>
+        <div class="h-56">
+          <canvas id="accordionChart" aria-label="Horizontal bar chart showing Range 8 for Liverpool, Manchester City, Manchester United, and Newcastle United"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Complete Validated Rankings Table (All 51 Clubs) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="p-6 border-b border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-navy tracking-tight">
+            Full Club Positional Variance Table (51 Clubs)
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Validated across all 35 seasons (1992/93–2026/27). Sorted by positional range descending.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="clubSearch"
+            type="text"
+            placeholder="Search clubs..."
+            class="px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy/40"
+          />
+          <select
+            id="statusFilter"
+            class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-navy/40"
+          >
+            <option value="ALL">All Statuses (51)</option>
+            <option value="TURBULENT">Turbulent (Range 5–8)</option>
+            <option value="STABLE">Stable (Range 1–4)</option>
+            <option value="FIXED">Fixed (Range 0)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-navy text-white text-xs sm:text-sm uppercase tracking-wider">
+              <th class="py-3.5 px-5 font-bold">Club Name</th>
+              <th class="py-3.5 px-5 font-bold">Highest Pos.</th>
+              <th class="py-3.5 px-5 font-bold">Lowest Pos.</th>
+              <th class="py-3.5 px-5 font-bold text-center">Range</th>
+              <th class="py-3.5 px-5 font-bold text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody id="rankingsBody" class="divide-y divide-slate-200 text-sm"></tbody>
+        </table>
+      </div>
+      <div id="tableCount" class="px-6 py-3 bg-slate-50 border-t border-slate-200 text-xs font-medium text-slate-500"></div>
+    </section>
+
+    <!-- Section 5: Data Integrity & Alphabetical Champion -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-redBrand text-white rounded-2xl p-8 shadow-md flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-white/20 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+            Zero-Variance Floor
+          </span>
+          <h2 class="mt-4 text-2xl sm:text-3xl font-black tracking-tight">Final Dataset Integrity</h2>
+          <p class="mt-3 text-white/95 text-sm sm:text-base leading-relaxed">
+            Across every single Premier League season they have contested since 2003/04, <strong>Wolverhampton Wanderers</strong> have held <strong>20th position</strong> in 100% of campaigns. With no X, Y, or Z clubs in Premier League history, their positional range remains locked at zero.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/25 flex items-center justify-between text-xs sm:text-sm font-bold">
+          <span>Wolverhampton Wanderers</span>
+          <span>20th (100% of Seasons)</span>
+        </div>
+      </div>
+
+      <div class="bg-orangeBrand text-slate-950 rounded-2xl p-8 shadow-md flex flex-col justify-between text-center md:text-left">
+        <div>
+          <div class="text-4xl mb-3" role="img" aria-label="Trophy">&#127942;</div>
+          <div class="text-xs font-black uppercase tracking-widest text-slate-900/80">
+            Alphabetical Champion
+          </div>
+          <h2 class="mt-1 text-3xl sm:text-4xl font-black text-white tracking-tight uppercase drop-shadow-sm">
+            AFC Bournemouth
+          </h2>
+          <p class="mt-3 text-sm sm:text-base font-bold text-slate-900">
+            Top since their 2015/16 Premier League debut
+          </p>
+          <p class="mt-2 text-sm text-slate-900/90 leading-relaxed">
+            Unbeaten at 1st place in every pre-season table they have entered, maintaining a zero-variance stronghold at the top of the Premier League alphabet.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-900/15 flex items-center justify-between text-xs sm:text-sm font-bold text-slate-900">
+          <span>Highest / Lowest Pos.</span>
+          <span>1st / 1st (Range: 0)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads & Sources -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6" aria-label="Downloads and sources">
+      <div class="bg-navy text-white rounded-2xl p-6 sm:p-8 shadow-md">
+        <h2 class="text-xl sm:text-2xl font-black tracking-tight">Download the Data</h2>
+        <p class="mt-2 text-sm text-slate-300 leading-relaxed">Both datasets behind this page are available as CSV, free to reuse with attribution.</p>
+        <div class="mt-5 space-y-3">
+          <a href="final-results.csv" download class="block bg-white text-navy font-bold text-sm rounded-lg px-4 py-3 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-orangeBrand">
+            final-results.csv
+            <span class="block text-xs font-medium text-slate-500 mt-0.5">51 clubs: highest and lowest alphabetical position, seasons and range</span>
+          </a>
+          <a href="season-by-season.csv" download class="block bg-white text-navy font-bold text-sm rounded-lg px-4 py-3 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-orangeBrand">
+            season-by-season.csv
+            <span class="block text-xs font-medium text-slate-500 mt-0.5">706 rows: every club's alphabetical position in every season, 1992/93&ndash;2026/27</span>
+          </a>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <h2 class="text-xl sm:text-2xl font-black text-navy tracking-tight">Sources</h2>
+        <ul class="mt-3 space-y-2.5 text-sm text-slate-600 leading-relaxed list-disc pl-5">
+          <li><a class="text-steel font-semibold underline decoration-slate-300 underline-offset-2 hover:decoration-steel" href="https://www.premierleague.com/en/news/4183163">Premier League: why Arsenal are above Chelsea despite identical records</a> (Rule C.7 and alphabetical display order)</li>
+          <li><a class="text-steel font-semibold underline decoration-slate-300 underline-offset-2 hover:decoration-steel" href="https://www.premierleague.com/en/news/2263305">Premier League: why are Chelsea top and not Liverpool?</a></li>
+          <li><a class="text-steel font-semibold underline decoration-slate-300 underline-offset-2 hover:decoration-steel" href="https://www.arsenal.com/feature/why-are-arsenal-called-arsenal-aWNvv6s4Nhgm">Arsenal FC: why are Arsenal called Arsenal?</a> (Woolwich dropped in 1914)</li>
+          <li><a class="text-steel font-semibold underline decoration-slate-300 underline-offset-2 hover:decoration-steel" href="https://www.fchd.info/AFC-BOUR.HTM">Football Club History Database: AFC Bournemouth</a> (AFC prefix adopted in 1971)</li>
+          <li><a class="text-steel font-semibold underline decoration-slate-300 underline-offset-2 hover:decoration-steel" href="https://en.wikipedia.org/wiki/Wimbledon_F.C.">Wimbledon F.C. history</a> and the 2004 relocation and rebrand</li>
+          <li><a class="text-steel font-semibold underline decoration-slate-300 underline-offset-2 hover:decoration-steel" href="https://en.wikipedia.org/wiki/Premier_League">Premier League history and season membership</a> (22 clubs reducing to 20 after 1994/95)</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-8 text-center text-xs text-slate-500">
+    Premier League Alphabetical Pre-Season Positional Variance (1992/93–2026/27) &middot; 51 Clubs Analysed &middot; UK English Edition
+  </footer>
+
+  <script>
+    const clubs = [
+  {
+    "club": "Liverpool",
+    "high": "6th",
+    "highSeason": "2012/13",
+    "low": "14th",
+    "lowSeason": "2026/27",
+    "range": 8
+  },
+  {
+    "club": "Manchester City",
+    "high": "7th",
+    "highSeason": "2012/13",
+    "low": "15th",
+    "lowSeason": "2026/27",
+    "range": 8
+  },
+  {
+    "club": "Manchester United",
+    "high": "8th",
+    "highSeason": "2012/13",
+    "low": "16th",
+    "lowSeason": "2026/27",
+    "range": 8
+  },
+  {
+    "club": "Newcastle United",
+    "high": "9th",
+    "highSeason": "2012/13",
+    "low": "17th",
+    "lowSeason": "2026/27",
+    "range": 8
+  },
+  {
+    "club": "Southampton",
+    "high": "13th",
+    "highSeason": "2016/17",
+    "low": "20th",
+    "lowSeason": "1992/93",
+    "range": 7
+  },
+  {
+    "club": "Everton",
+    "high": "4th",
+    "highSeason": "2012/13",
+    "low": "10th",
+    "lowSeason": "1997/98",
+    "range": 6
+  },
+  {
+    "club": "Norwich City",
+    "high": "10th",
+    "highSeason": "2012/13",
+    "low": "16th",
+    "lowSeason": "2004/05",
+    "range": 6
+  },
+  {
+    "club": "Queens Park Rangers",
+    "high": "11th",
+    "highSeason": "2012/13",
+    "low": "17th",
+    "lowSeason": "1994/95",
+    "range": 6
+  },
+  {
+    "club": "Fulham",
+    "high": "5th",
+    "highSeason": "2012/13",
+    "low": "10th",
+    "lowSeason": "2026/27",
+    "range": 5
+  },
+  {
+    "club": "Ipswich Town",
+    "high": "7th",
+    "highSeason": "1993/94",
+    "low": "12th",
+    "lowSeason": "2026/27",
+    "range": 5
+  },
+  {
+    "club": "Leeds United",
+    "high": "8th",
+    "highSeason": "1999/00",
+    "low": "13th",
+    "lowSeason": "2026/27",
+    "range": 5
+  },
+  {
+    "club": "Leicester City",
+    "high": "7th",
+    "highSeason": "2015/16",
+    "low": "12th",
+    "lowSeason": "2001/02",
+    "range": 5
+  },
+  {
+    "club": "Sheffield Wednesday",
+    "high": "14th",
+    "highSeason": "1999/00",
+    "low": "19th",
+    "lowSeason": "1992/93",
+    "range": 5
+  },
+  {
+    "club": "Tottenham Hotspur",
+    "high": "16th",
+    "highSeason": "2010/11",
+    "low": "21st",
+    "lowSeason": "1992/93",
+    "range": 5
+  },
+  {
+    "club": "Chelsea",
+    "high": "3rd",
+    "highSeason": "2012/13",
+    "low": "7th",
+    "lowSeason": "2025/26",
+    "range": 4
+  },
+  {
+    "club": "Hull City",
+    "high": "7th",
+    "highSeason": "2016/17",
+    "low": "11th",
+    "lowSeason": "2026/27",
+    "range": 4
+  },
+  {
+    "club": "Nottingham Forest",
+    "high": "14th",
+    "highSeason": "1996/97",
+    "low": "18th",
+    "lowSeason": "2026/27",
+    "range": 4
+  },
+  {
+    "club": "Reading",
+    "high": "12th",
+    "highSeason": "2012/13",
+    "low": "16th",
+    "lowSeason": "2007/08",
+    "range": 4
+  },
+  {
+    "club": "Sunderland",
+    "high": "15th",
+    "highSeason": "2016/17",
+    "low": "19th",
+    "lowSeason": "2026/27",
+    "range": 4
+  },
+  {
+    "club": "Burnley",
+    "high": "3rd",
+    "highSeason": "2016/17",
+    "low": "6th",
+    "lowSeason": "2025/26",
+    "range": 3
+  },
+  {
+    "club": "Crystal Palace",
+    "high": "5th",
+    "highSeason": "2016/17",
+    "low": "8th",
+    "lowSeason": "2026/27",
+    "range": 3
+  },
+  {
+    "club": "Derby County",
+    "high": "6th",
+    "highSeason": "1999/00",
+    "low": "9th",
+    "lowSeason": "1997/98",
+    "range": 3
+  },
+  {
+    "club": "Middlesbrough",
+    "high": "12th",
+    "highSeason": "2016/17",
+    "low": "15th",
+    "lowSeason": "2003/04",
+    "range": 3
+  },
+  {
+    "club": "Portsmouth",
+    "high": "14th",
+    "highSeason": "2009/10",
+    "low": "17th",
+    "lowSeason": "2004/05",
+    "range": 3
+  },
+  {
+    "club": "Sheffield United",
+    "high": "15th",
+    "highSeason": "2020/21",
+    "low": "18th",
+    "lowSeason": "1992/93",
+    "range": 3
+  },
+  {
+    "club": "West Bromwich Albion",
+    "high": "17th",
+    "highSeason": "2010/11",
+    "low": "20th",
+    "lowSeason": "2004/05",
+    "range": 3
+  },
+  {
+    "club": "West Ham United",
+    "high": "18th",
+    "highSeason": "2010/11",
+    "low": "21st",
+    "lowSeason": "1994/95",
+    "range": 3
+  },
+  {
+    "club": "Bolton Wanderers",
+    "high": "4th",
+    "highSeason": "2011/12",
+    "low": "6th",
+    "lowSeason": "2010/11",
+    "range": 2
+  },
+  {
+    "club": "Brighton & Hove Albion",
+    "high": "3rd",
+    "highSeason": "2020/21",
+    "low": "5th",
+    "lowSeason": "2026/27",
+    "range": 2
+  },
+  {
+    "club": "Cardiff City",
+    "high": "3rd",
+    "highSeason": "2013/14",
+    "low": "5th",
+    "lowSeason": "2018/19",
+    "range": 2
+  },
+  {
+    "club": "Charlton Athletic",
+    "high": "4th",
+    "highSeason": "2000/01",
+    "low": "6th",
+    "lowSeason": "2005/06",
+    "range": 2
+  },
+  {
+    "club": "Coventry City",
+    "high": "5th",
+    "highSeason": "1999/00",
+    "low": "7th",
+    "lowSeason": "2026/27",
+    "range": 2
+  },
+  {
+    "club": "Huddersfield Town",
+    "high": "8th",
+    "highSeason": "2017/18",
+    "low": "10th",
+    "lowSeason": "2018/19",
+    "range": 2
+  },
+  {
+    "club": "Oldham Athletic",
+    "high": "14th",
+    "highSeason": "1993/94",
+    "low": "16th",
+    "lowSeason": "1992/93",
+    "range": 2
+  },
+  {
+    "club": "Wimbledon",
+    "high": "20th",
+    "highSeason": "1999/00",
+    "low": "22nd",
+    "lowSeason": "1994/95",
+    "range": 2
+  },
+  {
+    "club": "Arsenal",
+    "high": "1st",
+    "highSeason": "2021/22",
+    "low": "2nd",
+    "lowSeason": "2026/27",
+    "range": 1
+  },
+  {
+    "club": "Aston Villa",
+    "high": "2nd",
+    "highSeason": "2021/22",
+    "low": "3rd",
+    "lowSeason": "2026/27",
+    "range": 1
+  },
+  {
+    "club": "Blackburn Rovers",
+    "high": "3rd",
+    "highSeason": "2011/12",
+    "low": "4th",
+    "lowSeason": "2010/11",
+    "range": 1
+  },
+  {
+    "club": "Brentford",
+    "high": "3rd",
+    "highSeason": "2021/22",
+    "low": "4th",
+    "lowSeason": "2026/27",
+    "range": 1
+  },
+  {
+    "club": "Stoke City",
+    "high": "14th",
+    "highSeason": "2016/17",
+    "low": "15th",
+    "lowSeason": "2017/18",
+    "range": 1
+  },
+  {
+    "club": "Swansea City",
+    "high": "16th",
+    "highSeason": "2017/18",
+    "low": "17th",
+    "lowSeason": "2014/15",
+    "range": 1
+  },
+  {
+    "club": "Wigan Athletic",
+    "high": "19th",
+    "highSeason": "2011/12",
+    "low": "20th",
+    "lowSeason": "2012/13",
+    "range": 1
+  },
+  {
+    "club": "AFC Bournemouth",
+    "high": "1st",
+    "highSeason": "2026/27",
+    "low": "1st",
+    "lowSeason": "2026/27",
+    "range": 0
+  },
+  {
+    "club": "Barnsley",
+    "high": "3rd",
+    "highSeason": "1997/98",
+    "low": "3rd",
+    "lowSeason": "1997/98",
+    "range": 0
+  },
+  {
+    "club": "Birmingham City",
+    "high": "3rd",
+    "highSeason": "2010/11",
+    "low": "3rd",
+    "lowSeason": "2010/11",
+    "range": 0
+  },
+  {
+    "club": "Blackpool",
+    "high": "5th",
+    "highSeason": "2010/11",
+    "low": "5th",
+    "lowSeason": "2010/11",
+    "range": 0
+  },
+  {
+    "club": "Bradford City",
+    "high": "3rd",
+    "highSeason": "2000/01",
+    "low": "3rd",
+    "lowSeason": "2000/01",
+    "range": 0
+  },
+  {
+    "club": "Luton Town",
+    "high": "12th",
+    "highSeason": "2023/24",
+    "low": "12th",
+    "lowSeason": "2023/24",
+    "range": 0
+  },
+  {
+    "club": "Swindon Town",
+    "high": "19th",
+    "highSeason": "1993/94",
+    "low": "19th",
+    "lowSeason": "1993/94",
+    "range": 0
+  },
+  {
+    "club": "Watford",
+    "high": "18th",
+    "highSeason": "2021/22",
+    "low": "18th",
+    "lowSeason": "2021/22",
+    "range": 0
+  },
+  {
+    "club": "Wolverhampton Wanderers",
+    "high": "20th",
+    "highSeason": "2025/26",
+    "low": "20th",
+    "lowSeason": "2025/26",
+    "range": 0
+  }
+];
+
+    function getStatus(range) {
+      if (range >= 5) return 'TURBULENT';
+      if (range === 0) return 'FIXED';
+      return 'STABLE';
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'TURBULENT') {
+        return '<span class="inline-block bg-redBrand text-white text-xs font-bold px-2.5 py-1 rounded-md tracking-wide">TURBULENT</span>';
+      }
+      if (status === 'FIXED') {
+        return '<span class="inline-block bg-orangeBrand text-slate-950 text-xs font-bold px-2.5 py-1 rounded-md tracking-wide">FIXED</span>';
+      }
+      return '<span class="inline-block bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-md tracking-wide">STABLE</span>';
+    }
+
+    function renderTable() {
+      const query = document.getElementById('clubSearch').value.trim().toLowerCase();
+      const filter = document.getElementById('statusFilter').value;
+      const tbody = document.getElementById('rankingsBody');
+
+      const filtered = clubs.filter((c) => {
+        const status = getStatus(c.range);
+        const matchesQuery = c.club.toLowerCase().includes(query);
+        const matchesStatus = filter === 'ALL' || status === filter;
+        return matchesQuery && matchesStatus;
+      });
+
+      tbody.innerHTML = filtered.map((c, idx) => {
+        const status = getStatus(c.range);
+        const rowBg = idx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white';
+        return `
+          <tr class="${rowBg} hover:bg-slate-100/80 transition-colors">
+            <td class="py-3 px-5 font-bold text-slate-900">${c.club}</td>
+            <td class="py-3 px-5 text-slate-700">
+              <span class="font-semibold text-slate-900">${c.high}</span>
+              <span class="text-xs text-slate-500 ml-1">(${c.highSeason})</span>
+            </td>
+            <td class="py-3 px-5 text-slate-700">
+              <span class="font-semibold text-slate-900">${c.low}</span>
+              <span class="text-xs text-slate-500 ml-1">(${c.lowSeason})</span>
+            </td>
+            <td class="py-3 px-5 text-center font-black text-navy">${c.range}</td>
+            <td class="py-3 px-5 text-right">${getStatusBadge(status)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tableCount').textContent =
+        `Showing ${filtered.length} of ${clubs.length} clubs analysed`;
+    }
+
+    document.getElementById('clubSearch').addEventListener('input', renderTable);
+    document.getElementById('statusFilter').addEventListener('change', renderTable);
+    renderTable();
+
+    const ctx = document.getElementById('accordionChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Liverpool', 'Manchester City', 'Manchester United', 'Newcastle United'],
+        datasets: [{
+          label: 'Positional Range',
+          data: [8, 8, 8, 8],
+          backgroundColor: ['#665191', '#D45087', '#003F5C', '#2F4B7C'],
+          borderRadius: 6,
+          barThickness: 24,
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (context) => ` Range: ${context.raw} places (2012/13 to 2026/27)`
+            }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            max: 10,
+            ticks: { stepSize: 2, color: '#475569', font: { family: 'Roboto' } },
+            grid: { color: '#e2e8f0' },
+            title: {
+              display: true,
+              text: 'Positional Range (Places)',
+              color: '#334155',
+              font: { family: 'Roboto', weight: '700' }
+            }
+          },
+          y: {
+            ticks: { color: '#0f172a', font: { family: 'Roboto', weight: '600', size: 13 } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
