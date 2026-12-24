@@ -291,6 +291,36 @@
       </div>
     </section>
 
+
+    <!-- Featured / social concepts -->
+    <section class="bg-steel rounded-2xl p-6 sm:p-8 shadow-md" aria-labelledby="featured-heading">
+      <div class="text-center">
+        <span class="inline-block bg-white/20 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Featured on Football Clich&eacute;s</span>
+        <h2 id="featured-heading" class="mt-3 text-2xl sm:text-3xl font-black text-white tracking-tight">As discussed on the podcast</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
+          This research featured in the Football Clich&eacute;s episode <strong class="text-white">&ldquo;Fearing for Fulham, goal celebrations in the shower &amp; the Repatriation of Richard Keys&rdquo;</strong> (5 August 2026), where Adam Hurrey, David Walker and Jake Farrell worked through the annual Premier League alphabetical distribution using Alex McKenna&rsquo;s analysis. Among the findings: in 2026/27 Tottenham Hotspur sit <strong class="text-white">20th of 20 alphabetically</strong> &mdash; bottom of the blank table for the first time in Premier League history (they had been 20th before, but in the 22-club era, so never last).
+        </p>
+        <a class="inline-block mt-4 bg-white text-navy font-bold text-sm rounded-lg px-4 py-2.5 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-orangeBrand" href="https://open.spotify.com/episode/7oQpRKyA1CfrjwBmE9ErWc?t=685">Listen from 11:25 on Spotify</a>
+      </div>
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+        <article class="rounded-xl bg-white p-5">
+          <h3 class="text-lg font-black text-navy">Total Synchronisation</h3>
+          <p class="mt-2 text-slate-600 leading-relaxed">Liverpool, Manchester City and Manchester United move as a single block: in 29 of the 30 seasons all three have shared, they have started in consecutive alphabetical positions, in that order. The one exception is 2023/24, when Luton Town slipped between Liverpool and Manchester City. Newcastle United often join the block too &mdash; the four were consecutive in 17 of the 27 seasons all four shared, with Middlesbrough usually the club in between.</p>
+        </article>
+        <article class="rounded-xl bg-white p-5">
+          <h3 class="text-lg font-black text-navy">The Big Six Myth</h3>
+          <p class="mt-2 text-slate-600 leading-relaxed">Alphabetically, the Big Six are mostly mid-table. Arsenal are the exception (1st&ndash;2nd); the rest range across Chelsea 3rd&ndash;7th, Liverpool 6th&ndash;14th, Manchester City 7th&ndash;15th, Manchester United 8th&ndash;16th and Tottenham Hotspur 16th&ndash;21st, the 21st coming in the 22-club era.</p>
+        </article>
+      </div>
+      <figure class="mt-6 text-center">
+        <blockquote class="text-xl sm:text-2xl font-black text-white tracking-tight">&ldquo;Wonderfully pointless!&rdquo;</blockquote>
+        <figcaption class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-300">Simon (@sipryor), replying to the original thread</figcaption>
+      </figure>
+      <p class="mt-5 text-center text-sm text-slate-200 leading-relaxed max-w-2xl mx-auto">
+        The original <a class="text-white font-semibold underline decoration-slate-400 underline-offset-2 hover:decoration-white" href="https://x.com/officialagcm/status/2084593013628551331">Twitter thread</a> reached 67.7k views. Its closing question still stands: if your club is not rebranding to &ldquo;AAAAA FC&rdquo; this summer, do you really want to be top of the league?
+      </p>
+    </section>
+
     <!-- Section 4: Complete Validated Rankings Table (All 51 Clubs) -->
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
       <div class="p-6 border-b border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -303,12 +333,15 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <label class="sr-only" for="clubSearch">Search clubs by name</label>
           <input
             id="clubSearch"
-            type="text"
+            type="search"
             placeholder="Search clubs..."
+            autocomplete="off"
             class="px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-navy/40"
           />
+          <label class="sr-only" for="statusFilter">Filter by status</label>
           <select
             id="statusFilter"
             class="px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-navy/40"
@@ -377,6 +410,21 @@
           <span>1st / 1st (Range: 0)</span>
         </div>
       </div>
+    </section>
+
+
+    <!-- About this project -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8" aria-labelledby="about-heading">
+      <h2 id="about-heading" class="text-xl sm:text-2xl font-black text-navy tracking-tight">About This Project</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+        A weekend project applying professional data analysis to a deliberately trivial question: how far does each Premier League club&rsquo;s alphabetical starting position travel over the league&rsquo;s history? The work involved normalising official club names across 35 seasons (AFC Bournemouth, not Bournemouth; Tottenham Hotspur, not Spurs; Wolverhampton Wanderers, not Wolves), measuring each club&rsquo;s positional range as other clubs arrived and left around it, and visualising the story &mdash; the Arsenal anomaly, the Accordion Effect and the zero-variance floor.
+      </p>
+      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+        <strong class="text-slate-900">Sensitivity note:</strong> the whole top of the table hinges on one naming choice. File Bournemouth under &ldquo;B&rdquo; instead of &ldquo;AFC&rdquo; and Arsenal regain 1st place, with Bournemouth dropping to 3rd in 2026/27, behind Arsenal and Aston Villa.
+      </p>
+      <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+        Originally shared on <a class="text-steel font-semibold underline decoration-slate-300 underline-offset-2 hover:decoration-steel" href="https://www.linkedin.com/posts/alex-mckenna-0b920040_dataanalytics-premierleague-footballdata-ugcPost-7490700380062859264-qqyB/">LinkedIn</a> and <a class="text-steel font-semibold underline decoration-slate-300 underline-offset-2 hover:decoration-steel" href="https://x.com/officialagcm/status/2084593013628551331">Twitter</a>, and featured on <a class="text-steel font-semibold underline decoration-slate-300 underline-offset-2 hover:decoration-steel" href="https://open.spotify.com/episode/7oQpRKyA1CfrjwBmE9ErWc?t=685">Football Clich&eacute;s</a>.
+      </p>
     </section>
 
     <!-- Downloads & Sources -->

@@ -6,6 +6,12 @@ This project records that alphabetical display position for every club in every 
 
 **Live page:** https://mugwuffn.github.io/premier-league-alphabetical-analysis/
 
+## Featured
+
+- **Football Clichés** — ["Fearing for Fulham, goal celebrations in the shower & the Repatriation of Richard Keys"](https://open.spotify.com/episode/7oQpRKyA1CfrjwBmE9ErWc?t=685) (5 Aug 2026): Adam Hurrey with David Walker and Jake Farrell discuss the annual Premier League alphabetical distribution using this research, from 11:25. Includes Tottenham Hotspur sitting 20th of 20 alphabetically in 2026/27 — bottom of the blank table for the first time in Premier League history.
+- **Twitter** — [original thread](https://x.com/officialagcm/status/2084593013628551331) (67.7k views): the Accordion Effect, Total Synchronisation, the Absolute Anchor, the Big Six Myth and the "AAAAA FC" rebrand joke.
+- **LinkedIn** — [original post](https://www.linkedin.com/posts/alex-mckenna-0b920040_dataanalytics-premierleague-footballdata-ugcPost-7490700380062859264-qqyB/): the weekend-project framing behind the analysis.
+
 ## Headline findings
 
 - **51 clubs, 35 seasons, 706 club-season positions.**
